@@ -64,9 +64,8 @@ const projects: Project[] = [
     src: "/images/work/live-map.jpg",
     w: 729,
     h: 502,
-    // No href on purpose — the case study isn't written, so the card is a
-    // static image that only reports "CURRENTLY BUILDING" on hover.
-    cursorTag: "CURRENTLY BUILDING",
+    href: "https://jaimiechun.github.io/lib-map-v2/",
+    external: true,
   },
   {
     meta: "KNIGHT LAB - SPRING 2026",

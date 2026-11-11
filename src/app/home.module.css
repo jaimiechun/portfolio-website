@@ -60,9 +60,9 @@
   opacity: 0.72;
 }
 
-/* The "CURRENTLY BUILDING" pill is not drawn here — it rides the cursor via
-   data-cursor="tag", the same mechanism as "Hi!" on the About page. It was
-   painted out of live-map.jpg so it only appears on hover. */
+/* A card still waiting on its project shows a labelled pill instead — that is
+   not drawn here, it rides the cursor via data-cursor="tag", the same
+   mechanism as "Hi!" on the About page. */
 
 /* thumbnail -> meta 12, meta -> title 6, title -> description 6 */
 .meta {
