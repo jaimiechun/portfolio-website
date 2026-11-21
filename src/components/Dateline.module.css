@@ -1,0 +1,96 @@
+/* Size, spacing and type come from the page (home.module.css .dateline); this
+   file only covers what is inside the line. */
+
+/* The words carry the quiet 55% of the nav links. Applied here rather than to
+   the whole line so the clover keeps its full colour. */
+.text {
+  opacity: 0.55;
+}
+
+/* A slot one line tall and as wide as the drawing, sitting on the baseline.
+   The drawing inside is absolutely positioned against its bottom, so it rises
+   up into the white space above the dateline instead of pushing the headline
+   down. */
+.clover {
+  display: inline-block;
+  position: relative;
+  vertical-align: baseline;
+  /* 16 columns of Plex Mono (0.6em advance) at half the dateline's size. */
+  width: 4.8em;
+  height: 1em;
+  margin-left: 1.2em;
+}
+
+.art {
+  position: absolute;
+  left: 0;
+  /* Dropped a little below the baseline (in the drawing's own em, ~6px at
+     1512) so the clover sits lower beside the text. */
+  bottom: -0.9em;
+  margin: 0;
+  font-size: 0.5em;
+  /* Plex Mono's boldest weight, thickened further by a hairline outline in
+     the same colour — at half the dateline's size, regular strokes read faint. */
+  font-weight: 700;
+  -webkit-text-stroke: 0.04em currentColor;
+  line-height: 1;
+  letter-spacing: 0;
+  /* The drawing is aligned space by space, so nothing may collapse. */
+  white-space: pre;
+  color: #a1ad3f;
+}
+
+/* ---- leaves --------------------------------------------------------------
+
+   The centre and stem are always drawn; each leaf is its own layer stacked
+   on top at the same origin. On a 6s loop the leaves grow in one at a time,
+   clockwise from the top, every 0.9s; all four hold together, clear, and the
+   cycle starts again. */
+.leaf {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  /* Grow out of the centre ring: column 8, row 4.5 of the drawing. */
+  transform-origin: 8ch 4.5em;
+  animation-duration: 6s;
+  animation-timing-function: ease-out;
+  animation-iteration-count: infinite;
+}
+
+.top    { animation-name: leaf1; }
+.right  { animation-name: leaf2; }
+.bottom { animation-name: leaf3; }
+.left   { animation-name: leaf4; }
+
+@keyframes leaf1 {
+  0%       { opacity: 0; transform: scale(0.6); }
+  8%, 80%  { opacity: 1; transform: scale(1); }
+  90%, 100% { opacity: 0; transform: scale(1); }
+}
+
+@keyframes leaf2 {
+  0%, 15%  { opacity: 0; transform: scale(0.6); }
+  23%, 80% { opacity: 1; transform: scale(1); }
+  90%, 100% { opacity: 0; transform: scale(1); }
+}
+
+@keyframes leaf3 {
+  0%, 30%  { opacity: 0; transform: scale(0.6); }
+  38%, 80% { opacity: 1; transform: scale(1); }
+  90%, 100% { opacity: 0; transform: scale(1); }
+}
+
+@keyframes leaf4 {
+  0%, 45%  { opacity: 0; transform: scale(0.6); }
+  53%, 80% { opacity: 1; transform: scale(1); }
+  90%, 100% { opacity: 0; transform: scale(1); }
+}
+
+/* Without motion, the whole clover simply stands there. */
+@media (prefers-reduced-motion: reduce) {
+  .leaf {
+    animation: none;
+    opacity: 1;
+  }
+}

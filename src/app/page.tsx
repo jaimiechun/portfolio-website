@@ -1,5 +1,6 @@
 import Link from "next/link";
 import AutoVideo from "@/components/AutoVideo";
+import Dateline from "@/components/Dateline";
 import GradientThumb from "@/components/GradientThumb";
 import styles from "./home.module.css";
 
@@ -193,6 +194,7 @@ function Card({ project, order }: { project: Project; order: number }) {
 export default function Home() {
   return (
     <div className={styles.page}>
+      <Dateline className={styles.dateline} />
       <h1 className={styles.hero}>
         I&rsquo;m Jaimie, an engineer who builds with the curiosity and rigor of
         a journalist.

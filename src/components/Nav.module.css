@@ -18,13 +18,14 @@
   border-bottom: 1px solid var(--rule);
 }
 
-/* Inner track matches the stage width so the wordmark and links line up with
-   the page content once the viewport is wider than the 1512px frame. */
+/* Inner track sits on the content column, so the wordmark lines up with the
+   hero and first card and the links end where the right-hand cards do. The
+   rule under the bar still runs the full width. */
 .inner {
   width: var(--page-w);
   height: 100%;
   margin: 0 auto;
-  padding: 0 var(--gutter);
+  padding: 0 var(--inset);
   display: flex;
   align-items: center;
   gap: 20px;

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Figtree:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=IBM+Plex+Mono:wght@300;400;500;600&family=Inconsolata:wght@300;400;500;600&family=Inria+Serif:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Inter:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Figtree:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=IBM+Plex+Mono:wght@300;400;500;600;700&family=Inconsolata:wght@300;400;500;600&family=Inria+Serif:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Inter:wght@300;400;500;600&display=swap');
 
 @font-face {
   font-family: 'Haas Grot Disp';
@@ -59,6 +59,11 @@
   /* Single page margin, from emmiwu.com: the wordmark, every left-column
      element, and the right edge of the rightmost photos all sit on it. */
   --gutter: calc(18 * var(--u));
+  /* The content column, after rachelchen.tech: on a 12-column grid (24px page
+     margin, 16px gaps) the site spans the middle 10 columns, which leaves 147px
+     either side at 1512. The header uses it too, so the wordmark and links
+     share the work's edges. 271 would be the middle 8 columns. */
+  --inset: calc(147 * var(--u));
 }
 
 @theme inline {
