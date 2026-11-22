@@ -1,6 +1,6 @@
 import Link from "next/link";
 import AutoVideo from "@/components/AutoVideo";
-import Dateline from "@/components/Dateline";
+import Dateline, { Clover } from "@/components/Dateline";
 import GradientThumb from "@/components/GradientThumb";
 import styles from "./home.module.css";
 
@@ -193,11 +193,22 @@ function Card({ project, order }: { project: Project; order: number }) {
 export default function Home() {
   return (
     <div className={styles.page}>
-      <Dateline className={styles.dateline} />
-      <h1 className={styles.hero}>
-        I&rsquo;m Jaimie, an engineer who builds with the curiosity and rigor of
-        a journalist.
-      </h1>
+      <header className={styles.intro}>
+        <div className={styles.introText}>
+          <Dateline className={styles.dateline} clover={false} />
+          <p className={styles.greeting}>Hi! I&rsquo;m</p>
+          <h1 className={styles.name}>Jaimie Chun</h1>
+          <p className={styles.tagline}>
+            an <strong>engineer</strong> who builds with the curiosity and rigor
+            of a journalist
+          </p>
+          <p className={styles.tag}>
+            <span className={styles.bracket}>[</span>CS + Journalism @ Northwestern
+            <span className={styles.bracket}>]</span>
+          </p>
+        </div>
+        <Clover className={styles.introArt} />
+      </header>
 
       <div className={styles.grid}>
         <div className={styles.col}>

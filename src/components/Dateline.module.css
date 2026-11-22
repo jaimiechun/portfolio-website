@@ -40,6 +40,17 @@
   color: #a1ad3f;
 }
 
+/* The large, standalone clover: in the flow rather than hung off the
+   baseline, so the leaf layers stack against it. */
+.big {
+  position: relative;
+  bottom: auto;
+  display: block;
+  font-size: inherit;
+  /* Beside the dateline it inherits the mono face; out here it must ask. */
+  font-family: var(--font-plex-mono);
+}
+
 /* ---- leaves --------------------------------------------------------------
 
    The centre and stem are always drawn; each leaf is its own layer stacked

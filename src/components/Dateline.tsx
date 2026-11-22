@@ -66,7 +66,29 @@ const format = new Intl.DateTimeFormat("en-US", {
  * placeholder and the clock fills in after mount — rendering a time on the
  * server would never match the client's and would trip a hydration error.
  */
-export default function Dateline({ className }: { className?: string }) {
+/** The clover on its own, drawn large as an illustration rather than tucked
+ *  beside the dateline. Size it with font-size on the className. */
+export function Clover({ className }: { className?: string }) {
+  return (
+    <span className={`${styles.art} ${styles.big} ${className ?? ""}`} aria-hidden>
+      {BASE}
+      {LEAVES.map(({ part, art }) => (
+        <span key={part} className={`${styles.leaf} ${styles[part]}`}>
+          {art}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+export default function Dateline({
+  className,
+  clover = true,
+}: {
+  className?: string;
+  /** Draw the small clover beside the time. */
+  clover?: boolean;
+}) {
   const [time, setTime] = useState<string | null>(null);
 
   useEffect(() => {
@@ -89,16 +111,18 @@ export default function Dateline({ className }: { className?: string }) {
         CHICAGO, IL{" "}
         <time suppressHydrationWarning>{time ?? "--:--:--"}</time>
       </span>
-      <span className={styles.clover} aria-hidden>
-        <span className={styles.art}>
-          {BASE}
-          {LEAVES.map(({ part, art }) => (
-            <span key={part} className={`${styles.leaf} ${styles[part]}`}>
-              {art}
-            </span>
-          ))}
+      {clover && (
+        <span className={styles.clover} aria-hidden>
+          <span className={styles.art}>
+            {BASE}
+            {LEAVES.map(({ part, art }) => (
+              <span key={part} className={`${styles.leaf} ${styles[part]}`}>
+                {art}
+              </span>
+            ))}
+          </span>
         </span>
-      </span>
+      )}
     </p>
   );
 }

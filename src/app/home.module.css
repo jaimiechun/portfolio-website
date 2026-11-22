@@ -14,15 +14,24 @@
   color: #000;
 }
 
-/* The hero sits low in its white space rather than centred in it: the total
-   air between the header and the first thumbnail is unchanged, but it is
-   nearly all above the text, leaving the last line close to the thumbnail.
+/* ---- intro ----------------------------------------------------------------
 
-   The dateline sits in that air rather than adding to it: its margin, line and
-   the gap under it add up to the hero's old 231px top margin, so the headline
-   and first thumbnail stay exactly where they were. */
+   A greeting stack on the left — small "Hi! I'm", the name large, a one-line
+   tagline with its key word in bold, then pill tags — and an illustration on
+   the right: the clover, drawn large. */
+.intro {
+  margin-top: calc(210 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(40 * var(--u));
+}
+
+.introText {
+  min-width: 0;
+}
+
 .dateline {
-  margin-top: calc(184.725 * var(--u));
   font-family: var(--font-plex-mono);
   font-size: calc(13.5 * var(--u));
   line-height: calc(22.275 * var(--u));
@@ -32,19 +41,72 @@
   font-variant-numeric: tabular-nums;
 }
 
-.hero {
+/* Sizes and spacing from gracewang.design at 1512: greeting 20/28, name
+   56/58.8 tracked in slightly, tagline 24/33, each 12px apart, then 20px to
+   the tag line. */
+.greeting {
   margin-top: calc(24 * var(--u));
-  width: calc(606 * var(--u));
-  font-family: var(--font-self-modern);
-  font-size: calc(40 * var(--u));
-  line-height: calc(48 * var(--u));
+  font-family: var(--font-figtree);
+  font-size: calc(20 * var(--u));
+  line-height: calc(28 * var(--u));
   font-weight: 400;
+  color: rgba(0, 0, 0, 0.75);
 }
 
-/* The first thumbnail stays at the frame's y=401; 26px off the hero's box puts
-   the last line "rigor of a journalist" 27px above its top edge. */
+.name {
+  margin-top: calc(12 * var(--u));
+  font-family: var(--font-self-modern);
+  font-size: calc(56 * var(--u));
+  line-height: calc(58.8 * var(--u));
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.tagline {
+  margin-top: calc(12 * var(--u));
+  font-family: var(--font-figtree);
+  font-size: calc(24 * var(--u));
+  line-height: calc(33 * var(--u));
+  font-weight: 400;
+  color: rgba(0, 0, 0, 0.75);
+}
+
+.tagline strong {
+  font-weight: 600;
+  color: #000;
+}
+
+/* Set exactly like the header's links (Nav.module.css .link/.navLink): fixed
+   12px Plex Mono at 500, resting at 55%. The brackets stand in for a pill. */
+.tag {
+  margin-top: calc(20 * var(--u));
+  font-family: var(--font-plex-mono);
+  font-size: 12px;
+  line-height: 19.8px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  /* The header's 55% black, as a colour rather than opacity so the brackets
+     can stay at full strength. */
+  color: rgba(0, 0, 0, 0.55);
+}
+
+/* The cursor's red-orange (CustomCursor, --accent). */
+.bracket {
+  color: var(--accent);
+}
+
+/* 16 columns x 10 rows of mono at 30px: about 288 x 300. */
+.introArt {
+  flex-shrink: 0;
+  /* The leaf layers are absolutely placed, so the box only knows the stem's
+     width; give it the full 16 columns (0.6em each). */
+  width: 9.6em;
+  margin-right: calc(40 * var(--u));
+  font-size: calc(30 * var(--u));
+}
+
 .grid {
-  margin-top: calc(26 * var(--u));
+  margin-top: calc(110 * var(--u));
   display: flex;
   align-items: flex-start;
   gap: calc(18 * var(--u));
@@ -118,18 +180,41 @@
     padding: 0 20px 72px;
   }
 
-  /* 72 + 19 + 14 keeps the headline at its old 104px. */
-  .dateline {
+  .intro {
     margin-top: 72px;
+  }
+
+  .dateline {
     font-size: 12px;
     line-height: 19px;
   }
 
-  .hero {
-    margin-top: 14px;
-    width: auto;
-    font-size: 30px;
-    line-height: 1.2;
+  .greeting {
+    margin-top: 20px;
+    font-size: 17px;
+    line-height: 1.4;
+  }
+
+  .name {
+    margin-top: 8px;
+    font-size: 42px;
+    line-height: 1.05;
+  }
+
+  .tagline {
+    margin-top: 10px;
+    font-size: 20px;
+    line-height: 1.375;
+  }
+
+  .tag {
+    margin-top: 16px;
+    line-height: 1.4;
+  }
+
+  /* No room beside the text on a phone. */
+  .introArt {
+    display: none;
   }
 
   /* Stretch, not flex-start: the gradient card has no intrinsic width, so
