@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import styles from "./Nav.module.css";
 
 const links = [
@@ -8,9 +11,13 @@ const links = [
 ];
 
 export default function Nav() {
+  // Case studies keep the header out at the page margin, where their sidebar
+  // and full-bleed hero sit; elsewhere it follows the centred content column.
+  const wide = usePathname()?.startsWith("/work/") ?? false;
+
   return (
     <nav className={styles.nav}>
-      <div className={styles.inner}>
+      <div className={`${styles.inner} ${wide ? styles.wide : ""}`}>
         <Link href="/" className={styles.wordmark}>
           JAIMIE CHUN
         </Link>

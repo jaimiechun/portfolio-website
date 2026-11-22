@@ -65,8 +65,7 @@ const projects: Project[] = [
     src: "/images/work/live-map.jpg",
     w: 729,
     h: 502,
-    href: "https://jaimiechun.github.io/lib-map-v2/",
-    external: true,
+    href: "/work/wise-scale",
   },
   {
     meta: "KNIGHT LAB - SPRING 2026",

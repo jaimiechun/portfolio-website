@@ -132,6 +132,24 @@
   box-shadow: 0 calc(12 * var(--u)) calc(32 * var(--u)) rgba(0, 0, 0, 0.14);
 }
 
+/* A soft gradient field instead of a flat fill — the hero, and the panels
+   that hold product screenshots further down (WISE Scale). Pages pass the
+   image in as --panel-bg. */
+.gradient {
+  background: var(--panel-bg) center / cover no-repeat;
+}
+
+/* Screenshot or video floated in the middle of a gradient, flat (no shadow),
+   as the frames draw it. Width is set per item as a percentage of its box. */
+.floated {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: block;
+  height: auto;
+}
+
 /* ---- body ---------------------------------------------------------------- */
 
 /* Reference content column: 1104 wide starting at 304. */
@@ -373,6 +391,86 @@
   gap: calc(8 * var(--u));
 }
 
+/* ---- screenshot panels --------------------------------------------------- */
+
+/* A 1048x532 gradient panel with a screenshot centred on it, full body width
+   less the frames' small inset. */
+.panel {
+  position: relative;
+  margin-top: calc(20 * var(--u));
+  aspect-ratio: 1048 / 532;
+  overflow: hidden;
+}
+
+/* A single strip of UI laid on a grey band (WISE's dashboard header). */
+.band {
+  display: block;
+  margin-top: calc(28 * var(--u));
+  background: rgba(217, 217, 217, 0.62);
+  padding: calc(27 * var(--u)) calc(15 * var(--u));
+}
+
+.band img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---- comparison table ---------------------------------------------------- */
+
+/* Three tinted columns read top to bottom, with rows lined up across them. A
+   real table, so each row's user, job and requirement stay associated. The
+   horizontal border-spacing opens the gaps between columns; there is none
+   between rows, so each column reads as one continuous block. */
+.matrix {
+  margin: calc(32 * var(--u)) auto 0;
+  border-collapse: separate;
+  border-spacing: calc(50 * var(--u)) 0;
+  table-layout: fixed;
+  /* Three 298 columns plus four 50 spacings (border-spacing also pads the
+     outer edges), so the tinted blocks span 994 and sit centred. */
+  width: calc(1094 * var(--u));
+}
+
+.matrix th,
+.matrix td {
+  background: var(--matrix-fill, rgba(63, 133, 215, 0.54));
+  text-align: center;
+  vertical-align: top;
+  padding: 0 calc(26 * var(--u)) calc(24 * var(--u));
+}
+
+.matrix th {
+  padding-top: calc(16 * var(--u));
+  padding-bottom: calc(24 * var(--u));
+  font-family: var(--font-plex-mono);
+  font-size: calc(14 * var(--u));
+  line-height: calc(19.8 * var(--u));
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #000;
+}
+
+.matrix td {
+  height: calc(89 * var(--u));
+  font-family: var(--font-figtree);
+  font-size: calc(14 * var(--u));
+  line-height: calc(16.8 * var(--u));
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+/* The user column names who, so it reads larger than the cells beside it. */
+.matrix td:first-child {
+  font-size: calc(17 * var(--u));
+  line-height: calc(20.4 * var(--u));
+}
+
+.matrix tr:last-child td {
+  padding-bottom: calc(36 * var(--u));
+}
+
 /* ---- narrow screens ------------------------------------------------------ */
 
 @media (max-width: 900px) {
@@ -468,6 +566,46 @@
   .step,
   .box {
     padding: 16px;
+  }
+
+  .panel,
+  .band {
+    margin-top: 16px;
+  }
+
+  .band {
+    padding: 12px 8px;
+  }
+
+  /* Three columns don't fit a phone; scroll the table sideways instead. */
+  .matrixWrap {
+    overflow-x: auto;
+    margin: 0 -20px;
+    padding: 0 20px;
+  }
+
+  .matrix {
+    width: 640px;
+    margin-top: 20px;
+    border-spacing: 12px 0;
+  }
+
+  .matrix th,
+  .matrix td {
+    padding: 0 12px 16px;
+  }
+
+  .matrix th {
+    padding-top: 12px;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .matrix td,
+  .matrix td:first-child {
+    height: auto;
+    font-size: 13px;
+    line-height: 1.35;
   }
 
   .stepNum {
