@@ -31,8 +31,8 @@
   gap: 20px;
 }
 
-/* Project pages: back out to the 18px page margin, in line with the case-study
-   sidebar rather than the home page's centred column. */
+/* Project pages and About: back out to the 18px page margin, in line with
+   their content rather than the home page's centred column. */
 .wide {
   padding: 0 var(--gutter);
 }

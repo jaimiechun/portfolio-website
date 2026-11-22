@@ -11,9 +11,10 @@ const links = [
 ];
 
 export default function Nav() {
-  // Case studies keep the header out at the page margin, where their sidebar
-  // and full-bleed hero sit; elsewhere it follows the centred content column.
-  const wide = usePathname()?.startsWith("/work/") ?? false;
+  // Case studies and About keep the header out at the page margin, where their
+  // content sits; the home page has it follow its centred content column.
+  const path = usePathname() ?? "";
+  const wide = path.startsWith("/work/") || path === "/about";
 
   return (
     <nav className={styles.nav}>
