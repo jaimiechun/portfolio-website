@@ -199,8 +199,7 @@ export default function Home() {
           <p className={styles.greeting}>Hi! I&rsquo;m</p>
           <h1 className={styles.name}>Jaimie Chun</h1>
           <p className={styles.tagline}>
-            an <strong>engineer</strong> who builds with the curiosity and rigor
-            of a journalist
+            an engineer who builds with the curiosity and rigor of a journalist
           </p>
           <p className={styles.tag}>
             <span className={styles.bracket}>[</span>CS + Journalism @ Northwestern

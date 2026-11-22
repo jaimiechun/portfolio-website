@@ -71,11 +71,6 @@
   color: rgba(0, 0, 0, 0.75);
 }
 
-.tagline strong {
-  font-weight: 600;
-  color: #000;
-}
-
 /* Set exactly like the header's links (Nav.module.css .link/.navLink): fixed
    12px Plex Mono at 500, resting at 55%. The brackets stand in for a pill. */
 .tag {
