@@ -8,30 +8,32 @@ export default function CustomCursor() {
   const [label, setLabel] = useState("VIEW CASE STUDY");
   const [enabled, setEnabled] = useState(false);
   const [visible, setVisible] = useState(false);
+  // Last pointer position, kept outside React so moving never re-renders.
+  const pos = useRef({ x: 0, y: 0 });
+
+  const place = (el: HTMLDivElement | null) => {
+    if (el) el.style.transform = `translate3d(${pos.current.x}px, ${pos.current.y}px, 0) translate(-50%, -50%)`;
+  };
 
   useEffect(() => {
-    // Only enable on devices with a fine pointer (mouse/trackpad)
+    // Only on devices with a fine pointer (mouse/trackpad); touch keeps the
+    // native behaviour and never shows the dot.
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    setEnabled(true);
 
-    const target = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
-    const pos = { ...target };
-    let raf = 0;
+    let shown = false;
 
-    const loop = () => {
-      // Ease toward the mouse for a soft trailing feel
-      pos.x += (target.x - pos.x) * 0.22;
-      pos.y += (target.y - pos.y) * 0.22;
-      if (cursorRef.current) {
-        cursorRef.current.style.transform = `translate(${pos.x}px, ${pos.y}px) translate(-50%, -50%)`;
+    // The dot replaces the system pointer, so it sits exactly on the mouse
+    // with no easing or trailing: it is moved straight from the event.
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType === "touch") return;
+      pos.current.x = e.clientX;
+      pos.current.y = e.clientY;
+      place(cursorRef.current);
+      if (!shown) {
+        shown = true;
+        setEnabled(true);
+        setVisible(true);
       }
-      raf = requestAnimationFrame(loop);
-    };
-
-    const onMove = (e: MouseEvent) => {
-      target.x = e.clientX;
-      target.y = e.clientY;
-      setVisible(true);
     };
 
     const onOver = (e: MouseEvent) => {
@@ -55,18 +57,19 @@ export default function CustomCursor() {
       }
     };
 
-    const onLeave = () => setVisible(false);
+    const onLeave = () => {
+      shown = false;
+      setVisible(false);
+    };
 
-    window.addEventListener("mousemove", onMove);
-    window.addEventListener("mouseover", onOver);
+    window.addEventListener("pointermove", onMove, { passive: true });
+    window.addEventListener("mouseover", onOver, { passive: true });
     document.documentElement.addEventListener("mouseleave", onLeave);
-    raf = requestAnimationFrame(loop);
 
     return () => {
-      window.removeEventListener("mousemove", onMove);
+      window.removeEventListener("pointermove", onMove);
       window.removeEventListener("mouseover", onOver);
       document.documentElement.removeEventListener("mouseleave", onLeave);
-      cancelAnimationFrame(raf);
     };
   }, []);
 
@@ -77,7 +80,11 @@ export default function CustomCursor() {
 
   return (
     <div
-      ref={cursorRef}
+      ref={(el) => {
+        cursorRef.current = el;
+        // Start where the mouse already is, not at the corner.
+        place(el);
+      }}
       aria-hidden
       style={{
         position: "fixed",
@@ -86,7 +93,8 @@ export default function CustomCursor() {
         zIndex: 9999,
         pointerEvents: "none",
         opacity: visible ? 1 : 0,
-        transition: "opacity 0.2s",
+        transition: "opacity 0.15s",
+        willChange: "transform",
       }}
     >
       <div
