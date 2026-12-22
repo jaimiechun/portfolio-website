@@ -62,10 +62,10 @@
   width: calc(1103 * var(--u));
 }
 
-/* "/01 SELECTED WORK": Inconsolata 12 at y=99, 31 under the header rule. */
+/* "/01 SELECTED WORK": Plex Mono 12 at y=99, 31 under the header rule. */
 .label {
   margin-top: calc(31 * var(--u));
-  font-family: var(--font-inconsolata), monospace;
+  font-family: var(--font-plex-mono);
   font-size: calc(12 * var(--u));
   line-height: calc(13 * var(--u));
   font-weight: 400;
@@ -121,7 +121,7 @@
   align-items: center;
   justify-content: space-between;
   gap: calc(12 * var(--u));
-  font-family: var(--font-inconsolata), monospace;
+  font-family: var(--font-plex-mono);
   font-size: calc(12 * var(--u));
   line-height: calc(13 * var(--u));
   font-weight: 400;

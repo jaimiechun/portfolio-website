@@ -15,7 +15,7 @@
 
 .label {
   flex-shrink: 0;
-  font-family: var(--font-inconsolata), monospace;
+  font-family: var(--font-plex-mono);
   font-size: calc(12 * var(--u));
   line-height: calc(13 * var(--u));
   font-weight: 400;
@@ -36,7 +36,7 @@
 
 .filter,
 .caption {
-  font-family: var(--font-inconsolata), monospace;
+  font-family: var(--font-plex-mono);
   font-size: calc(12 * var(--u));
   line-height: calc(13 * var(--u));
   font-weight: 400;
@@ -97,49 +97,51 @@
 /* ---- groups -------------------------------------------------------------- */
 
 .groupHead {
-  font-family: var(--font-inconsolata), monospace;
+  font-family: var(--font-plex-mono);
   font-size: calc(12 * var(--u));
   line-height: calc(14 * var(--u));
   font-weight: 400;
 }
 
-/* Rows on a 20px pitch (934, 954, ... 1074), running out to x=1452 on a
-   trail of dots. */
+/* Item text matches emmiwu.com/playground's lists: Plex Mono 12 on a 19.8
+   line, rows ~21.8 apart. Rows run out to x=1452 on a trail of dots. */
 .list {
   width: calc(1118 * var(--u));
   list-style: none;
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: calc(6 * var(--u));
+  gap: calc(2 * var(--u));
 }
 
 .row {
-  display: flex;
-  font-family: var(--font-inconsolata), monospace;
+  position: relative;
+  font-family: var(--font-plex-mono);
   font-size: calc(12 * var(--u));
-  line-height: calc(14 * var(--u));
+  line-height: calc(19.8 * var(--u));
   font-weight: 400;
-  white-space: pre;
 }
 
-/* Titles are never cut; the longest (08) runs ~15px past the frame's box
-   because browsers set Inconsolata a hair wider than Figma does. */
-.lead {
-  flex: 0 0 auto;
+/* A wrapped title's second line hangs under the title, past "[ ] 08. ". */
+.sizer,
+.line {
+  padding-left: 8ch;
+  text-indent: -8ch;
 }
 
-/* Fills whatever the title leaves with dots, a space after the title, and
-   always keeps at least " ." as the frame's longest row does. */
-.leader {
-  flex: 1 1 0;
-  min-width: 2ch;
+.sizer {
+  display: block;
+  visibility: hidden;
+}
+
+/* The visible title, then a trail of dots running on from its last word to
+   the right edge. The dots may break anywhere, so the overflow drops onto
+   lines below, which the row's height (set by .sizer) clips away. Titles
+   too long for one line wrap onto a second rather than being cut. */
+.line {
+  position: absolute;
+  inset: 0;
   overflow: hidden;
-  padding-left: 1ch;
-}
-
-.leader::before {
-  content: "................................................................................................................................................................................................................";
 }
 
 /* The pieces start at y=1255, from x=332, 2 left of the work grid. */
@@ -155,7 +157,8 @@
 }
 
 .caption {
-  line-height: calc(14 * var(--u));
+  font-size: calc(12 * var(--u));
+  line-height: calc(19.8 * var(--u));
 }
 
 /* Picture 7 under its caption (1269 -> 1276). */
@@ -179,7 +182,7 @@
 }
 
 .empty {
-  font-family: var(--font-inconsolata), monospace;
+  font-family: var(--font-plex-mono);
   font-size: calc(12 * var(--u));
   line-height: calc(14 * var(--u));
   color: rgba(0, 0, 0, 0.51);
@@ -198,10 +201,14 @@
 
   .label,
   .filter,
-  .caption,
   .empty {
     font-size: 12px;
     line-height: 1.3;
+  }
+
+  .caption {
+    font-size: 12px;
+    line-height: 1.45;
   }
 
   .rule {
@@ -215,10 +222,14 @@
     flex-wrap: wrap;
   }
 
-  .groupHead,
-  .row {
+  .groupHead {
     font-size: 12px;
     line-height: 1.3;
+  }
+
+  .row {
+    font-size: 12px;
+    line-height: 1.45;
   }
 
   .group {
@@ -230,17 +241,15 @@
     gap: 10px;
   }
 
-  /* No room for a single line on a phone: titles wrap, no dot trail. */
-  .row {
-    white-space: normal;
-  }
-
-  .lead {
-    flex-shrink: 1;
-  }
-
+  /* No room for a dot trail on a phone. */
+  .sizer,
   .leader {
     display: none;
+  }
+
+  .line {
+    position: static;
+    display: block;
   }
 
   .items {

@@ -87,7 +87,7 @@
   --font-haas: 'Haas Grot Disp', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   /* Real font first, stand-in second — see the @font-face note above. */
   /* Header and hover tags. */
-  --font-plex-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-plex-mono: var(--font-ibm-plex-mono), 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   /* Body copy — bio, experience, education. */
   --font-figtree: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
   /* Display type. Real font first, stand-in second — see the note above. */

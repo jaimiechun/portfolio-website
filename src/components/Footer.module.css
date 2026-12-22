@@ -14,7 +14,7 @@
   margin: 0 auto;
 }
 
-/* "> HELLO WORLD.": Inconsolata SemiBold 40 at x=110, cap height starting
+/* "> HELLO WORLD.": Plex Mono SemiBold 40 at x=110, cap height starting
    level with the NAVIGATION heading (y=1895). */
 .hello {
   position: absolute;
@@ -22,7 +22,7 @@
   top: calc(107.5 * var(--u));
   display: flex;
   align-items: center;
-  font-family: var(--font-inconsolata), monospace;
+  font-family: var(--font-plex-mono);
   font-size: calc(40 * var(--u));
   line-height: calc(40 * var(--u));
   font-weight: 600;
@@ -54,7 +54,7 @@
   position: absolute;
   left: calc(110 * var(--u));
   top: calc(161 * var(--u));
-  font-family: var(--font-inconsolata), monospace;
+  font-family: var(--font-plex-mono);
   font-size: calc(12 * var(--u));
   line-height: calc(14 * var(--u));
   font-weight: 400;
@@ -76,7 +76,7 @@
 
 .colHead,
 .colItem {
-  font-family: var(--font-inconsolata), monospace;
+  font-family: var(--font-plex-mono);
   font-size: calc(12 * var(--u));
   line-height: calc(14 * var(--u));
   color: #fff;

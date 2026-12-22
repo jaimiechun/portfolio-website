@@ -86,16 +86,27 @@ function Bracket({ marker }: { marker: "plus" | "dot" }) {
   );
 }
 
+/* Zero-width spaces let the trail wrap between any two dots. */
+const DOTS = ".\u200b".repeat(260);
+
 /** A numbered line running out to the right edge on a trail of dots. */
 function List({ titles }: { titles: string[] }) {
   return (
     <ol className={styles.list}>
       {titles.map((t, i) => (
         <li key={t} className={styles.row}>
-          <span className={styles.lead}>
-            <Bracket marker="dot" /> {num(i)}. {t}
+          {/* An invisible copy sets the row's height: the title plus " .",
+              so the dots that follow the title always show at least one. */}
+          <span className={styles.sizer} aria-hidden>
+            [ ] {num(i)}. {t} .
           </span>
-          <span className={styles.leader} aria-hidden />
+          <span className={styles.line}>
+            <Bracket marker="dot" /> {num(i)}. {t}
+            <span className={styles.leader} aria-hidden>
+              {" "}
+              {DOTS}
+            </span>
+          </span>
         </li>
       ))}
     </ol>

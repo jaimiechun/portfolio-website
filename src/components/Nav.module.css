@@ -28,7 +28,7 @@
 /* Type sizes follow emmiwu.com at 1512: everything in the bar is 12 on a
    19.8 line, centred in the bar. */
 .wordmark {
-  font-family: var(--font-inconsolata), monospace;
+  font-family: var(--font-plex-mono);
   font-size: calc(12 * var(--u));
   line-height: calc(19.8 * var(--u));
   font-weight: 400;
@@ -78,7 +78,7 @@
 }
 
 .label {
-  font-family: var(--font-inconsolata), monospace;
+  font-family: var(--font-plex-mono);
   font-size: calc(12 * var(--u));
   line-height: calc(19.8 * var(--u));
   font-weight: 400;
