@@ -1,0 +1,274 @@
+/* "/02 AND?" — Figma portfolio-v3 frame 1:2, from y=860. All lengths are
+   frame px times --u, like the rest of the home page. */
+
+/* At y=860, 43 under the last card row's meta line. */
+.section {
+  margin-top: calc(43 * var(--u));
+}
+
+/* Label at y=860, a 0.7px rule from x=399 to 1140 at y=868.5, and the
+   filters ending on 1437 at y=864. */
+.head {
+  display: flex;
+  align-items: flex-start;
+}
+
+.label {
+  flex-shrink: 0;
+  font-family: var(--font-inconsolata), monospace;
+  font-size: calc(12 * var(--u));
+  line-height: calc(13 * var(--u));
+  font-weight: 400;
+}
+
+.rule {
+  flex: 1 1 auto;
+  margin: calc(8.5 * var(--u)) calc(18 * var(--u)) 0 calc(17 * var(--u));
+  border-top: 0.7px solid #000;
+}
+
+.filters {
+  flex-shrink: 0;
+  margin-top: calc(4 * var(--u));
+  display: flex;
+  gap: calc(22 * var(--u));
+}
+
+.filter,
+.caption {
+  font-family: var(--font-inconsolata), monospace;
+  font-size: calc(12 * var(--u));
+  line-height: calc(13 * var(--u));
+  font-weight: 400;
+  color: #000;
+  white-space: pre;
+}
+
+.filter {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+/* The one-character space inside "[ ]", where the marker appears. */
+.slot {
+  position: relative;
+  display: inline-block;
+  width: 1ch;
+  text-align: center;
+}
+
+/* A dot slot has no text of its own, so it would collapse onto the baseline;
+   give it the line's full height so the dot centres on the brackets. */
+.slot:has(.dot) {
+  height: 1lh;
+  vertical-align: top;
+}
+
+.plus {
+  color: transparent;
+  transition: color 0.15s ease;
+}
+
+.filter:hover .plus,
+.on .plus {
+  color: var(--accent);
+}
+
+/* Captions mark with a 5px orange dot rather than a +. */
+.dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(5 * var(--u));
+  height: calc(5 * var(--u));
+  border-radius: 50%;
+  background: var(--accent);
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.15s ease;
+}
+
+.item:hover .dot,
+.row:hover .dot {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* ---- groups -------------------------------------------------------------- */
+
+.groupHead {
+  font-family: var(--font-inconsolata), monospace;
+  font-size: calc(12 * var(--u));
+  line-height: calc(14 * var(--u));
+  font-weight: 400;
+}
+
+/* Rows on a 20px pitch (934, 954, ... 1074), running out to x=1452 on a
+   trail of dots. */
+.list {
+  width: calc(1118 * var(--u));
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(6 * var(--u));
+}
+
+.row {
+  display: flex;
+  font-family: var(--font-inconsolata), monospace;
+  font-size: calc(12 * var(--u));
+  line-height: calc(14 * var(--u));
+  font-weight: 400;
+  white-space: pre;
+}
+
+/* Titles are never cut; the longest (08) runs ~15px past the frame's box
+   because browsers set Inconsolata a hair wider than Figma does. */
+.lead {
+  flex: 0 0 auto;
+}
+
+/* Fills whatever the title leaves with dots, a space after the title, and
+   always keeps at least " ." as the frame's longest row does. */
+.leader {
+  flex: 1 1 0;
+  min-width: 2ch;
+  overflow: hidden;
+  padding-left: 1ch;
+}
+
+.leader::before {
+  content: "................................................................................................................................................................................................................";
+}
+
+/* The pieces start at y=1255, from x=332, 2 left of the work grid. */
+.items {
+  margin-left: calc(-2 * var(--u));
+  display: flex;
+  align-items: flex-start;
+}
+
+.item {
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.caption {
+  line-height: calc(14 * var(--u));
+}
+
+/* Picture 7 under its caption (1269 -> 1276). */
+.media {
+  margin-top: calc(7 * var(--u));
+  overflow: hidden;
+}
+
+.media img,
+.media video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* The DataFest clip sits in a 1px black frame. */
+.framed {
+  border: 1px solid #000;
+}
+
+.empty {
+  font-family: var(--font-inconsolata), monospace;
+  font-size: calc(12 * var(--u));
+  line-height: calc(14 * var(--u));
+  color: rgba(0, 0, 0, 0.51);
+  margin-left: calc(2 * var(--u));
+}
+
+@media (max-width: 900px) {
+  .section {
+    margin-top: 56px;
+  }
+
+  .head {
+    flex-wrap: wrap;
+    row-gap: 12px;
+  }
+
+  .label,
+  .filter,
+  .caption,
+  .empty {
+    font-size: 12px;
+    line-height: 1.3;
+  }
+
+  .rule {
+    margin: 7px 0 0 14px;
+  }
+
+  .filters {
+    flex-basis: 100%;
+    margin-top: 0;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .groupHead,
+  .row {
+    font-size: 12px;
+    line-height: 1.3;
+  }
+
+  .group {
+    margin-top: 36px !important;
+  }
+
+  .list {
+    width: auto;
+    gap: 10px;
+  }
+
+  /* No room for a single line on a phone: titles wrap, no dot trail. */
+  .row {
+    white-space: normal;
+  }
+
+  .lead {
+    flex-shrink: 1;
+  }
+
+  .leader {
+    display: none;
+  }
+
+  .items {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 12px;
+  }
+
+  .item {
+    min-width: 0;
+    width: auto !important;
+    margin-left: 0 !important;
+  }
+
+  /* Long captions wrap rather than widening their column. */
+  .caption {
+    white-space: normal;
+  }
+
+  .media {
+    margin-top: 6px;
+    height: auto !important;
+    aspect-ratio: 1;
+  }
+
+  .dot {
+    width: 5px;
+    height: 5px;
+  }
+}

@@ -1,9 +1,26 @@
 import type { Metadata } from "next";
 import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
+import { Inconsolata, Inter } from "next/font/google";
 import "./globals.css";
 import Nav from "@/components/Nav";
 import CustomCursor from "@/components/CustomCursor";
+
+/* v3 faces, self-hosted through next/font: Inconsolata for labels and the
+   header, Inter for body copy and card titles. Exposed as CSS variables so
+   module stylesheets can use them. */
+const inconsolata = Inconsolata({
+  subsets: ["latin"],
+  variable: "--font-inconsolata",
+  display: "swap",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  variable: "--font-inter",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "Jaimie Chun",
@@ -20,7 +37,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${GeistMono.variable} ${GeistSans.variable}`}>
+    <html lang="en" className={`${GeistMono.variable} ${GeistSans.variable} ${inconsolata.variable} ${inter.variable}`}>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

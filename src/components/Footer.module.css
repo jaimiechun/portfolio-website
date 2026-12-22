@@ -1,0 +1,175 @@
+/* Footer, Figma portfolio-v3: a black band 455 tall across the full width,
+   from y=1779. Its text sits beside the frame on the canvas but lines up
+   with it; offsets below are measured from the band's top. */
+
+.footer {
+  background: #000;
+  color: #fff;
+}
+
+.inner {
+  position: relative;
+  width: var(--page-w);
+  height: calc(455 * var(--u));
+  margin: 0 auto;
+}
+
+/* "> HELLO WORLD.": Inconsolata SemiBold 40 at x=110, cap height starting
+   level with the NAVIGATION heading (y=1895). */
+.hello {
+  position: absolute;
+  left: calc(110 * var(--u));
+  top: calc(107.5 * var(--u));
+  display: flex;
+  align-items: center;
+  font-family: var(--font-inconsolata), monospace;
+  font-size: calc(40 * var(--u));
+  line-height: calc(40 * var(--u));
+  font-weight: 600;
+  white-space: pre;
+}
+
+/* The typing line: a thin vertical bar that blinks after the last letter. */
+.caret {
+  display: inline-block;
+  width: max(1px, calc(3 * var(--u)));
+  height: calc(30 * var(--u));
+  margin-left: calc(4 * var(--u));
+  background: #fff;
+  animation: blink 1s steps(1) infinite;
+}
+
+.solid {
+  animation: none;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* "CHICAGO 10:36:58" at y=1940. */
+.clock {
+  position: absolute;
+  left: calc(110 * var(--u));
+  top: calc(161 * var(--u));
+  font-family: var(--font-inconsolata), monospace;
+  font-size: calc(12 * var(--u));
+  line-height: calc(14 * var(--u));
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+/* NAVIGATION at x=1043 and CONNECT at 1154, both at y=1895. */
+.columns {
+  position: absolute;
+  left: calc(1043 * var(--u));
+  top: calc(116 * var(--u));
+  display: flex;
+  gap: calc(38 * var(--u));
+}
+
+.column {
+  width: calc(73 * var(--u));
+}
+
+.colHead,
+.colItem {
+  font-family: var(--font-inconsolata), monospace;
+  font-size: calc(12 * var(--u));
+  line-height: calc(14 * var(--u));
+  color: #fff;
+  white-space: nowrap;
+}
+
+.colHead {
+  font-weight: 600;
+}
+
+/* First item at y=1921, then every ~20.5 (1942, 1962, 1982). */
+.colList {
+  margin-top: calc(12 * var(--u));
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(6.5 * var(--u));
+}
+
+.colList li {
+  line-height: calc(14 * var(--u));
+}
+
+.colItem {
+  display: block;
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.colLink {
+  transition: opacity 0.15s ease;
+}
+
+.colLink:hover {
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret {
+    animation: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .inner {
+    width: 100%;
+    height: auto;
+    padding: 56px 20px 64px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hello,
+  .clock,
+  .columns {
+    position: static;
+  }
+
+  .hello {
+    font-size: 28px;
+    line-height: 32px;
+  }
+
+  .caret {
+    width: 2px;
+    height: 22px;
+    margin-left: 3px;
+  }
+
+  .clock {
+    margin-top: 12px;
+    font-size: 12px;
+    line-height: 14px;
+  }
+
+  .columns {
+    margin-top: 40px;
+    gap: 48px;
+  }
+
+  .column {
+    width: auto;
+  }
+
+  .colHead,
+  .colItem {
+    font-size: 12px;
+    line-height: 14px;
+  }
+
+  .colList {
+    margin-top: 12px;
+    gap: 8px;
+  }
+}

@@ -1,9 +1,9 @@
-/* Holding page for AND?. The viewport minus the fixed 56px header, with the
+/* Holding page for AND?. The viewport minus the fixed header, with the
    label centred in what is left. */
 
 .page {
-  min-height: calc(100vh - 56px);
-  margin-top: 56px;
+  min-height: calc(100vh - var(--nav-h));
+  margin-top: var(--nav-h);
   display: grid;
   place-items: center;
   padding: 0 var(--gutter);

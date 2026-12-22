@@ -64,6 +64,15 @@
      either side at 1512. The header uses it too, so the wordmark and links
      share the work's edges. 271 would be the middle 8 columns. */
   --inset: calc(147 * var(--u));
+  /* v3 header height (Figma portfolio-v3: the rule under it sits at y=68). */
+  --nav-h: calc(68 * var(--u));
+}
+
+/* On a phone --u shrinks the 68px bar to ~17px, too small to tap; pin it. */
+@media (max-width: 900px) {
+  :root {
+    --nav-h: 52px;
+  }
 }
 
 @theme inline {

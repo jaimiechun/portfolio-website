@@ -4,33 +4,41 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import styles from "./Nav.module.css";
 
+/* AND? is now a section of the home page rather than its own nav item. */
 const links = [
-  { label: "WORK", href: "/" },
-  { label: "AND?", href: "/play" },
-  { label: "ABOUT", href: "/about" },
+  { label: "WORK", href: "/", match: (p: string) => p === "/" || p.startsWith("/work") },
+  { label: "ABOUT", href: "/about", match: (p: string) => p.startsWith("/about") },
 ];
 
 export default function Nav() {
-  // Case studies and About keep the header out at the page margin, where their
-  // content sits; the home page has it follow its centred content column.
-  const path = usePathname() ?? "";
-  const wide = path.startsWith("/work/") || path === "/about";
+  const path = usePathname() ?? "/";
 
   return (
     <nav className={styles.nav}>
-      <div className={`${styles.inner} ${wide ? styles.wide : ""}`}>
+      <div className={styles.inner}>
         <Link href="/" className={styles.wordmark}>
           JAIMIE CHUN
         </Link>
-        {links.map(({ label, href }) => (
-          <Link
-            key={label}
-            href={href}
-            className={`${styles.link} ${styles.navLink}`}
-          >
-            {label}
-          </Link>
-        ))}
+        <div className={styles.links}>
+          {links.map(({ label, href, match }) => {
+            const active = match(path);
+            return (
+              <Link
+                key={label}
+                href={href}
+                className={`${styles.link} ${active ? styles.active : ""}`}
+                aria-current={active ? "page" : undefined}
+              >
+                {/* The + is always there to hold the brackets' width; it is
+                    only coloured in on hover or on the current page. */}
+                <span className={styles.bracket} aria-hidden>
+                  [ <span className={styles.plus}>+</span> ]
+                </span>
+                <span className={styles.label}>{label}</span>
+              </Link>
+            );
+          })}
+        </div>
       </div>
     </nav>
   );

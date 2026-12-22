@@ -1,8 +1,7 @@
-/* v2 header, matched to emmiwu.com rather than the Figma frame:
-   a 56px bar with 12px IBM Plex Mono at weight 500, the wordmark 18px from
-   the left, the links 18px from the right, and 20px between them. The type is
-   vertically centred — on the reference its 19.8px line box sits at y=18.1 in
-   a 56px bar, which is dead centre. */
+/* v3 header, from Figma portfolio-v3 frame 1:2 (1512 wide). Every size is
+   written in --u so the bar scales with the page exactly as the frame does:
+   68 tall with a faint rule under it, the wordmark at x=26, and the two
+   "[ + ] LABEL" items ending 53 from the right edge. */
 
 .nav {
   position: fixed;
@@ -10,85 +9,105 @@
   left: 0;
   right: 0;
   z-index: 70;
-  /* Fixed, not --u scaled: emmiwu's header keeps the same 56px bar and 12px
-     type at every width, letting only the links reflow. Scaling it made the
-     header shrink below 1512 and read smaller than the reference. */
-  height: 56px;
+  height: var(--nav-h);
   background: var(--background);
-  border-bottom: 1px solid var(--rule);
+  /* The same faint warm grey as emmiwu.com's header rule. */
+  border-bottom: 1px solid #f0ece6;
 }
 
-/* Inner track sits on the content column, so the wordmark lines up with the
-   hero and first card and the links end where the right-hand cards do. The
-   rule under the bar still runs the full width. */
 .inner {
   width: var(--page-w);
   height: 100%;
   margin: 0 auto;
-  padding: 0 var(--inset);
+  padding: 0 calc(53 * var(--u)) 0 calc(26 * var(--u));
   display: flex;
   align-items: center;
-  gap: 20px;
+  justify-content: space-between;
 }
 
-/* Project pages and About: back out to the 18px page margin, in line with
-   their content rather than the home page's centred column. */
-.wide {
-  padding: 0 var(--gutter);
+/* Type sizes follow emmiwu.com at 1512: everything in the bar is 12 on a
+   19.8 line, centred in the bar. */
+.wordmark {
+  font-family: var(--font-inconsolata), monospace;
+  font-size: calc(12 * var(--u));
+  line-height: calc(19.8 * var(--u));
+  font-weight: 400;
+  color: rgba(0, 0, 0, 0.64);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+
+.wordmark:hover {
+  color: #000;
+}
+
+/* WORK's bracket starts at x=1263, ABOUT's at 1370. */
+.links {
+  display: flex;
+  gap: calc(31 * var(--u));
 }
 
 .link {
-  font-family: var(--font-plex-mono);
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 19.8px;
-  letter-spacing: 0.01em;
-  color: #000;
+  display: flex;
+  align-items: baseline;
+  gap: calc(8 * var(--u));
   text-decoration: none;
   white-space: nowrap;
 }
 
-/* The three nav items carry the link affordance the cursor no longer does:
-   dimmed at rest, lifting slightly on hover. */
-.navLink {
-  opacity: 0.55;
-  transition: opacity 0.15s ease;
+/* Inter at 64% black. */
+.bracket {
+  font-family: var(--font-inter), sans-serif;
+  font-size: calc(12 * var(--u));
+  line-height: calc(19.8 * var(--u));
+  font-weight: 400;
+  color: rgba(0, 0, 0, 0.64);
+  white-space: pre;
 }
 
-.navLink:hover {
-  opacity: 0.85;
+.plus {
+  font-weight: 700;
+  color: transparent;
+  transition: color 0.15s ease;
 }
 
-/* The wordmark rests at the same 55% as the nav links, but signals itself with
-   colour rather than opacity — so hover also lifts it to full strength, or the
-   accent would read as a muted brown. */
-.wordmark {
-  composes: link;
-  margin-right: auto;
-  opacity: 0.55;
-  transition: color 0.15s ease, opacity 0.15s ease;
-}
-
-.wordmark:hover {
-  opacity: 1;
+.link:hover .plus,
+.active .plus {
   color: var(--accent);
 }
 
-@media (max-width: 900px) {
-  .nav {
-    height: auto;
-  }
+.label {
+  font-family: var(--font-inconsolata), monospace;
+  font-size: calc(12 * var(--u));
+  line-height: calc(19.8 * var(--u));
+  font-weight: 400;
+  color: #000;
+}
 
+@media (max-width: 900px) {
   .inner {
     width: 100%;
-    padding: 16px 20px;
-    /* The 20px desktop gap is scaled by --u, which collapses it to ~5px at
-       phone widths — pin it so the links stay separated. */
-    gap: 14px;
+    padding: 0 20px;
+    align-items: center;
+  }
+
+  .wordmark {
+    font-size: 12px;
+    line-height: 1.65;
+  }
+
+  .links {
+    gap: 18px;
   }
 
   .link {
+    gap: 6px;
+  }
+
+  .bracket,
+  .label {
     font-size: 12px;
-    line-height: 1.4;
+    line-height: 1.65;
   }
 }

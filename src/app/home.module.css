@@ -1,170 +1,145 @@
-/* Home, v2.
-   Structure and copy from Figma frame 22:2 (MacBook Pro 14", 1512x2464).
-   Type sizes, card spacing and column widths from emmiwu.com, per Jaimie.
+/* Home / work, v3 — Figma portfolio-v3 frame 1:2 (1512 wide).
 
-   The two card columns share whatever width .page leaves them, so they need
-   no hardcoded width; thumbnails keep their ratio as that width changes. */
+   Every length is the frame's pixel value times --u (globals.css), so at a
+   1512 window the page matches the frame 1:1 and at any other width it keeps
+   exactly the same proportions. Comments give the frame coordinates.
 
-/* Held to the centred content column (--inset, see globals.css) rather than
-   run edge to edge. */
+   The frame's two card rows start 4px apart (336 / 332) and its columns sit
+   24-30 apart; they are evened out here to one grid — columns at 334, 711 and
+   1088, 349 wide, 28 apart — which keeps the right edge on 1437. */
+
 .page {
+  position: relative;
   width: var(--page-w);
   margin: 0 auto;
-  padding: 0 var(--inset) calc(120 * var(--u));
+  padding-top: var(--nav-h);
+  /* AND?'s tallest photo ends at y=1667; the footer starts at 1779. */
+  padding-bottom: calc(112 * var(--u));
   color: #000;
 }
 
-/* ---- intro ----------------------------------------------------------------
+/* ---- sidebar ------------------------------------------------------------- */
 
-   A greeting stack on the left — small "Hi! I'm", the name large, a one-line
-   tagline with its key word in bold, then pill tags — and an illustration on
-   the right: the clover, drawn large. */
-.intro {
-  margin-top: calc(210 * var(--u));
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: calc(40 * var(--u));
+/* A full-height track at x=26, 244 wide. Its child is sticky, so the bio holds
+   still while the work scrolls past and only leaves once the page ends. */
+.sideTrack {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(26 * var(--u));
+  width: calc(244 * var(--u));
 }
 
-.introText {
-  min-width: 0;
-}
-
-.dateline {
-  font-family: var(--font-plex-mono);
-  font-size: calc(13.5 * var(--u));
-  line-height: calc(22.275 * var(--u));
+/* Top at y=106. Type size follows emmiwu.com's sidebar: 14 on a 16.8 line,
+   with one blank line between the two sentences. */
+.side {
+  position: sticky;
+  top: calc(106 * var(--u));
+  margin-top: calc(106 * var(--u));
+  font-family: var(--font-inter), sans-serif;
+  font-size: calc(14 * var(--u));
+  line-height: calc(16.8 * var(--u));
   font-weight: 400;
-  letter-spacing: 0.04em;
-  /* Fixed-width digits, so the line doesn't shimmy as the seconds tick. */
-  font-variant-numeric: tabular-nums;
 }
 
-/* Sizes and spacing from gracewang.design at 1512: greeting 20/28, name
-   56/58.8 tracked in slightly, tagline 24/33, each 12px apart, then 20px to
-   the tag line. */
-.greeting {
-  margin-top: calc(24 * var(--u));
-  font-family: var(--font-figtree);
-  font-size: calc(20 * var(--u));
-  line-height: calc(28 * var(--u));
+.side p + p {
+  margin-top: calc(16.8 * var(--u));
+}
+
+.divider {
+  position: absolute;
+  left: calc(306 * var(--u));
+  top: var(--nav-h);
+  bottom: 0;
+  width: 1px;
+  background: #fff;
+}
+
+/* ---- work ---------------------------------------------------------------- */
+
+.main {
+  margin-left: calc(334 * var(--u));
+  width: calc(1103 * var(--u));
+}
+
+/* "/01 SELECTED WORK": Inconsolata 12 at y=99, 31 under the header rule. */
+.label {
+  margin-top: calc(31 * var(--u));
+  font-family: var(--font-inconsolata), monospace;
+  font-size: calc(12 * var(--u));
+  line-height: calc(13 * var(--u));
   font-weight: 400;
-  color: rgba(0, 0, 0, 0.75);
 }
 
-.name {
-  margin-top: calc(12 * var(--u));
-  font-family: var(--font-self-modern);
-  font-size: calc(56 * var(--u));
-  line-height: calc(58.8 * var(--u));
-  font-weight: 400;
-  letter-spacing: -0.02em;
-}
-
-.tagline {
-  margin-top: calc(12 * var(--u));
-  font-family: var(--font-figtree);
-  font-size: calc(24 * var(--u));
-  line-height: calc(33 * var(--u));
-  font-weight: 400;
-  color: rgba(0, 0, 0, 0.75);
-}
-
-/* Set exactly like the header's links (Nav.module.css .link/.navLink): fixed
-   12px Plex Mono at 500, resting at 55%. The brackets stand in for a pill. */
-.tag {
-  margin-top: calc(20 * var(--u));
-  font-family: var(--font-plex-mono);
-  font-size: 12px;
-  line-height: 19.8px;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  /* The header's 55% black, as a colour rather than opacity so the brackets
-     can stay at full strength. */
-  color: rgba(0, 0, 0, 0.55);
-}
-
-/* The cursor's red-orange (CustomCursor, --accent). */
-.bracket {
-  color: var(--accent);
-}
-
-/* 16 columns x 10 rows of mono at 30px: about 288 x 300. */
-.introArt {
-  flex-shrink: 0;
-  /* The leaf layers are absolutely placed, so the box only knows the stem's
-     width; give it the full 16 columns (0.6em each). */
-  width: 9.6em;
-  margin-right: calc(40 * var(--u));
-  font-size: calc(30 * var(--u));
-}
-
+/* Cards start at y=133; rows are 350 apart (133 -> 483). */
 .grid {
-  margin-top: calc(110 * var(--u));
-  display: flex;
-  align-items: flex-start;
-  gap: calc(18 * var(--u));
-}
-
-.col {
-  flex: 1 1 0;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  /* emmiwu leaves 18px between one card's description and the next thumbnail. */
-  gap: calc(18 * var(--u));
+  margin-top: calc(21 * var(--u));
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: calc(28 * var(--u));
+  row-gap: calc(16 * var(--u));
 }
 
 .card {
   display: block;
-  text-decoration: none;
+  min-width: 0;
   color: inherit;
+  text-decoration: none;
 }
 
+/* 349 x 294. Pictures inside are placed in that frame and clipped to it. */
 .thumb {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: cover;
+  position: relative;
+  aspect-ratio: 349 / 294;
+  overflow: hidden;
   transition: opacity 0.25s ease;
 }
 
 .card:hover .thumb {
-  opacity: 0.72;
+  opacity: 0.85;
 }
 
-/* A card still waiting on its project shows a labelled pill instead — that is
-   not drawn here, it rides the cursor via data-cursor="tag", the same
-   mechanism as "Hi!" on the About page. */
-
-/* thumbnail -> meta 12, meta -> title 6, title -> description 6 */
-.meta {
-  margin-top: calc(12 * var(--u));
-  font-family: var(--font-plex-mono);
-  font-size: calc(13.5 * var(--u));
-  line-height: calc(22.275 * var(--u));
-  font-weight: 400;
-  letter-spacing: 0.01em;
-  color: rgba(0, 0, 0, 0.58);
+.piece {
+  position: absolute;
+  display: block;
+  object-fit: cover;
 }
 
+/* Title 6 under the thumbnail (427 -> 433): Inter Bold 12. */
 .title {
   margin-top: calc(6 * var(--u));
-  font-family: var(--font-self-modern);
-  font-size: calc(21 * var(--u));
-  line-height: calc(25.2 * var(--u));
-  font-weight: 400;
-  letter-spacing: 0.01em;
+  font-family: var(--font-inter), sans-serif;
+  font-size: calc(12 * var(--u));
+  line-height: calc(15 * var(--u));
+  font-weight: 500;
 }
 
-.desc {
+/* Category and VIEW share a row 6 lower (448 -> 454), 51% black. */
+.metaRow {
   margin-top: calc(6 * var(--u));
-  font-family: var(--font-figtree);
-  font-size: calc(15.75 * var(--u));
-  line-height: calc(18.9 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(12 * var(--u));
+  font-family: var(--font-inconsolata), monospace;
+  font-size: calc(12 * var(--u));
+  line-height: calc(13 * var(--u));
   font-weight: 400;
-  letter-spacing: 0.01em;
+  color: rgba(0, 0, 0, 0.51);
+  white-space: nowrap;
+}
+
+.view {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(2 * var(--u));
+}
+
+/* 19 square, riding 2px above the text line as in the frame. */
+.arrow {
+  width: calc(19 * var(--u));
+  height: calc(19 * var(--u));
+  margin: calc(-3 * var(--u)) 0;
 }
 
 /* ---- narrow screens ------------------------------------------------------ */
@@ -172,78 +147,61 @@
 @media (max-width: 900px) {
   .page {
     width: 100%;
-    padding: 0 20px 72px;
+    padding: var(--nav-h) 20px 72px;
   }
 
-  .intro {
-    margin-top: 72px;
-  }
-
-  .dateline {
-    font-size: 12px;
-    line-height: 19px;
-  }
-
-  .greeting {
-    margin-top: 20px;
-    font-size: 17px;
-    line-height: 1.4;
-  }
-
-  .name {
-    margin-top: 8px;
-    font-size: 42px;
-    line-height: 1.05;
-  }
-
-  .tagline {
-    margin-top: 10px;
-    font-size: 20px;
-    line-height: 1.375;
-  }
-
-  .tag {
-    margin-top: 16px;
-    line-height: 1.4;
-  }
-
-  /* No room beside the text on a phone. */
-  .introArt {
+  .divider {
     display: none;
   }
 
-  /* Stretch, not flex-start: the gradient card has no intrinsic width, so
-     left to size itself it shrinks narrower than the image cards. */
-  .grid {
-    margin-top: 48px;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 36px;
+  .sideTrack {
+    position: static;
+    width: auto;
   }
 
-  /* One column on a phone, so the two stacks dissolve and the cards become
-     direct children of .grid. Their `order` is the index in the reading-order
-     list, which puts them back in that order rather than left stack then right
-     stack. */
-  .col {
-    display: contents;
-  }
-
-  .meta {
-    margin-top: 12px;
-    font-size: 12px;
-    line-height: 1.6;
-  }
-
-  .title {
-    margin-top: 6px;
-    font-size: 20px;
+  .side {
+    position: static;
+    margin-top: 28px;
+    font-size: 14px;
     line-height: 1.2;
   }
 
-  .desc {
+  .side p + p {
+    margin-top: 12px;
+  }
+
+  .main {
+    margin-left: 0;
+    width: auto;
+  }
+
+  .label {
+    margin-top: 40px;
+    font-size: 12px;
+    line-height: 1.2;
+  }
+
+  .grid {
+    margin-top: 16px;
+    grid-template-columns: 1fr;
+    row-gap: 32px;
+  }
+
+  .title {
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 1.25;
+  }
+
+  .metaRow {
     margin-top: 6px;
-    font-size: 15px;
-    line-height: 1.35;
+    font-size: 12px;
+    line-height: 1.2;
+  }
+
+  .arrow {
+    width: 19px;
+    height: 19px;
+    margin: -3px 0;
   }
 }

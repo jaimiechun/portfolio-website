@@ -1,175 +1,158 @@
 import Link from "next/link";
-import AutoVideo from "@/components/AutoVideo";
-import Dateline, { Clover } from "@/components/Dateline";
-import GradientThumb from "@/components/GradientThumb";
+import AndSection from "@/components/AndSection";
+import Footer from "@/components/Footer";
 import styles from "./home.module.css";
 
-type Project = {
-  meta: string;
-  title: string;
-  desc: string;
-  src?: string;
-  /** When set, the thumbnail plays this on loop instead of showing `src`,
-   *  which becomes its poster. */
+/* Home / work, v3 — Figma portfolio-v3 frame 1:2 (1512 wide). Every length in
+   home.module.css is the frame's pixel value times --u, so the page keeps the
+   frame's proportions at any width. */
+
+/** A picture laid on a card's thumbnail, in the card's own 349x294 frame. */
+type Piece = {
+  src: string;
+  /** When set, the piece is a looping clip and src is its poster. */
   video?: string;
-  /** When set, the thumbnail is drawn rather than loaded — a live gradient. */
-  gradient?: boolean;
-  /**
-   * Artwork whose own edges are a flat colour is fitted whole into the box and
-   * the surround painted that same colour, so the box can be any height
-   * without cropping into the picture. Photographs that bleed to their edges
-   * have no such colour and stay cover-fit.
-   */
-  bg?: string;
-  /**
-   * Where the contained artwork sits in its box. Artwork that deliberately
-   * bleeds off one of its own edges is anchored to that edge, so the bleed
-   * stays flush with the card instead of floating with a band beyond it.
-   */
-  anchor?: React.CSSProperties["objectPosition"];
-  /**
-   * Thumbnail box, taken position-for-position from the matching card on
-   * emmiwu.com — not the native size of the artwork. The image is cover-fit
-   * into it, so each Figma frame should be redesigned to this ratio.
-   */
+  alt: string;
+  x: number;
+  y: number;
   w: number;
   h: number;
+  /** Corner radii in frame px, clockwise from top-left. */
+  radius?: [number, number, number, number];
+};
+
+type Project = {
+  title: string;
+  meta: string;
+  /** The card's backdrop: a gradient or flat fill from the frame. */
+  fill: string;
+  pieces?: Piece[];
   href?: string;
   external?: boolean;
-  /** Turns the cursor into a labelled pill over this card, as on the About page. */
+  /** Turns the cursor into a labelled pill over a card with no page yet. */
   cursorTag?: string;
 };
 
-/* Box heights belong to positions rather than to projects: the sequence
-   583 / 502 / 641 / 858 / 641 runs down the page, so inserting a project slides
-   every later card into the next slot's size and the stagger is preserved.
+const W = 349;
+const H = 294;
+const pct = (n: number, of: number) => `${(n / of) * 100}%`;
 
-   One list in reading order, dealt alternately into the two columns: item 1
-   heads the left column, item 2 the right, item 3 sits under item 1, and so
-   on. Inserting a project therefore slides every later card one place along
-   rather than pushing a whole column down. */
 const projects: Project[] = [
   {
-    meta: "INTUIT - FALL 2026",
-    title: "CreditKarma for Gen Z",
-    desc: "Financial habits for younger generations",
-    gradient: true,
-    w: 729,
-    h: 583,
+    title: "News Performance Dashboard",
+    meta: "DATA VIS / DATA SCIENCE",
+    fill: "linear-gradient(to bottom, #fe9144, #ffb37e 50%, #ffd4b8)",
+    pieces: [
+      { src: "/images/v3/news.png", alt: "News story performance dashboard: visit rate by number of images", x: 22, y: 56, w: 307, h: 179, radius: [5, 5, 5, 5] },
+    ],
+    external: true,
+  },
+  {
+    title: "Intuit Credit Karma",
+    meta: "PRODUCT MANAGEMENT",
+    fill: "#d9d9d9",
+    pieces: [
+      { src: "/images/v3/intuit-a.png", alt: "Credit Karma for Gen Z: “Your week, by the numbers” screen", x: 29, y: 0, w: 146, h: 278 },
+      { src: "/images/v3/intuit-b.png", alt: "Credit Karma for Gen Z: “Billionaire speedrun” screen", x: 169, y: 30, w: 174, h: 264 },
+    ],
     cursorTag: "CURRENTLY LEADING",
   },
   {
-    meta: "WISE SCALE - SUMMER 2026",
-    title: "Live Map for Data Collection",
-    desc: "Visualizing and understanding data on water insecurity across the globe",
-    src: "/images/work/live-map.jpg",
-    w: 729,
-    h: 502,
+    title: "WISE Scale Data Collection Map",
+    meta: "PRODUCT DEVELOPMENT",
+    fill: "linear-gradient(to bottom, #5074e0, #4f7ec5 50%, #0e2568)",
+    pieces: [
+      { src: "/images/v3/wise.png", alt: "The WISE data map showing study locations worldwide", x: 39, y: 49, w: 310, h: 190, radius: [5, 0, 0, 5] },
+    ],
     href: "/work/wise-scale",
   },
   {
-    meta: "KNIGHT LAB - SPRING 2026",
-    title: "Digital Twins in Journalism",
-    desc: "Deeply trained AI personalities helping identify blinds spots before publication",
-    src: "/images/work/digital-twins.png",
-    video: "/videos/digital-twins.mp4",
-    bg: "#97ad87",
-    w: 729,
-    h: 641,
-    href: "/work/synthetic-audience-auditing",
-  },
-  {
-    meta: "APP DEVELOPMENT - SPRING 2026",
-    title: "Collaborative Bucket List Concept",
-    desc: "Building a simple web app to make sure we never miss out of things we want to do with loved ones",
-    src: "/images/work/bucket-list.jpg",
-    bg: "#0c9e8b",
-    // The phones run off the bottom of this export, so pin it there and let
-    // the slack become headroom above them.
-    anchor: "bottom",
-    w: 729,
-    h: 858,
-    href: "/work/listly",
-  },
-  {
-    meta: "STORYTELLING FOR THE WEB - SPRING 2026",
     title: "A Chicago Food Business Story",
-    desc: "Writing, photographing and designing a Chicago story for the web",
-    src: "/images/work/chicago-food.png",
-    video: "/videos/chicago-food.mp4",
-    bg: "#fbf3e6",
-    w: 729,
-    h: 641,
+    meta: "STORYTELLING FOR THE WEB",
+    fill: "linear-gradient(to bottom, #97dbe4, #515f7c)",
+    pieces: [
+      { src: "/images/v3/chicago.png", alt: "The opening of the Morning Jay’s web story", x: 0, y: 46, w: 92, h: 199 },
+      { src: "/images/v3/chicago-2.png", alt: "A page of the Morning Jay’s web story", x: 76, y: 46, w: 204, h: 199 },
+    ],
     href: "https://jaimiechun.github.io/morning-jay-s-story/",
     external: true,
   },
   {
-    meta: "VARIOUS PUBLICATIONS - ONGOING",
-    title: "Editorial Design",
-    desc: "Creating editorial illustrations to translate narratives into visual storytelling.",
-    src: "/images/work/editorial-design.jpg",
-    bg: "#7a81eb",
-    w: 729,
-    h: 583,
-    href: "/work/editorial-design",
+    title: "Digital Twins in Journalism",
+    meta: "PRODUCT DEVELOPMENT",
+    fill: "linear-gradient(to bottom, #ffe2e2, #cd7e7e 50%, #998787)",
+    pieces: [
+      { src: "/images/v3/twins-poster.jpg", video: "/videos/twins-v3.mp4", alt: "Digital Twins research prototype in use", x: 24, y: 31, w: 297, h: 230, radius: [12, 12, 12, 12] },
+    ],
+    href: "/work/synthetic-audience-auditing",
+  },
+  {
+    title: "Editorial Strategy",
+    meta: "JOURNALISM",
+    fill: "linear-gradient(to bottom, rgba(223, 164, 28, 0.16), rgba(189, 150, 8, 0.57) 41.35%, #996e00)",
+    pieces: [
+      { src: "/images/v3/editorial.png", alt: "A “Dear readers” editor’s letter", x: 86, y: 68, w: 177, h: 232, radius: [7, 7, 7, 7] },
+    ],
   },
 ];
 
-const left = projects.filter((_, i) => i % 2 === 0);
-const right = projects.filter((_, i) => i % 2 === 1);
-
-/** Contain-and-blend when the artwork has a flat edge colour, cover otherwise. */
-function fit(project: Project): React.CSSProperties {
-  if (!project.bg) return {};
-  return {
-    objectFit: "contain",
-    objectPosition: project.anchor ?? "center",
-    background: project.bg,
-  };
-}
-
-function Card({ project, order }: { project: Project; order: number }) {
+function Card({ p }: { p: Project }) {
   const body = (
     <>
-      {project.gradient ? (
-        <GradientThumb
-          className={styles.thumb}
-          style={{ aspectRatio: `${project.w} / ${project.h}` }}
-        />
-      ) : project.video ? (
-        <AutoVideo
-          className={styles.thumb}
-          src={project.video}
-          poster={project.src}
-          label={project.title}
-          style={{ aspectRatio: `${project.w} / ${project.h}`, ...fit(project) }}
-        />
-      ) : (
-        <img
-          className={styles.thumb}
-          src={project.src}
-          alt={project.title}
-          width={project.w}
-          height={project.h}
-          style={{ aspectRatio: `${project.w} / ${project.h}`, ...fit(project) }}
-        />
-      )}
-      <p className={styles.meta}>{project.meta}</p>
-      <h2 className={styles.title}>{project.title}</h2>
-      <p className={styles.desc}>{project.desc}</p>
+      <div className={styles.thumb} style={{ background: p.fill }}>
+        {p.pieces?.map((piece) => {
+          const place: React.CSSProperties = {
+            left: pct(piece.x, W),
+            top: pct(piece.y, H),
+            width: pct(piece.w, W),
+            height: pct(piece.h, H),
+            borderRadius: piece.radius?.map((r) => `calc(${r} * var(--u))`).join(" "),
+          };
+          return piece.video ? (
+            <video
+              key={piece.src}
+              className={styles.piece}
+              style={place}
+              src={piece.video}
+              poster={piece.src}
+              aria-label={piece.alt}
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="auto"
+              disablePictureInPicture
+              disableRemotePlayback
+            />
+          ) : (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img key={piece.src} src={piece.src} alt={piece.alt} className={styles.piece} style={place} />
+          );
+        })}
+      </div>
+      <h2 className={styles.title}>{p.title}</h2>
+      <div className={styles.metaRow}>
+        <span>{p.meta}</span>
+        {p.external ? (
+          <span className={styles.view}>
+            VIEW
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/v3/arrow-up-right.svg" alt="" aria-hidden className={styles.arrow} />
+          </span>
+        ) : (
+          <span className={styles.view}>VIEW [+]</span>
+        )}
+      </div>
     </>
   );
 
-  // A card with no destination is plain content — not focusable, not clickable
-  // — but still carries its cursor tag so hovering explains why.
-  if (!project.href) {
+  const cursor = p.cursorTag
+    ? { "data-cursor": "tag", "data-cursor-label": p.cursorTag }
+    : {};
+
+  if (!p.href) {
     return (
-      <div
-        className={styles.card}
-        style={{ order }}
-        data-cursor={project.cursorTag ? "tag" : undefined}
-        data-cursor-label={project.cursorTag}
-      >
+      <div className={styles.card} {...cursor}>
         {body}
       </div>
     );
@@ -177,13 +160,10 @@ function Card({ project, order }: { project: Project; order: number }) {
 
   return (
     <Link
-      href={project.href}
-      target={project.external ? "_blank" : undefined}
-      rel={project.external ? "noopener noreferrer" : undefined}
+      href={p.href}
       className={styles.card}
-      style={{ order }}
-      data-cursor={project.cursorTag ? "tag" : undefined}
-      data-cursor-label={project.cursorTag}
+      target={p.external ? "_blank" : undefined}
+      rel={p.external ? "noopener noreferrer" : undefined}
     >
       {body}
     </Link>
@@ -192,35 +172,40 @@ function Card({ project, order }: { project: Project; order: number }) {
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <header className={styles.intro}>
-        <div className={styles.introText}>
-          <Dateline className={styles.dateline} clover={false} />
-          <p className={styles.greeting}>Hi! I&rsquo;m</p>
-          <h1 className={styles.name}>Jaimie Chun</h1>
-          <p className={styles.tagline}>
-            an engineer who builds with the curiosity and rigor of a journalist
-          </p>
-          <p className={styles.tag}>
-            <span className={styles.bracket}>[</span>CS + Journalism @ Northwestern
-            <span className={styles.bracket}>]</span>
-          </p>
-        </div>
-        <Clover className={styles.introArt} />
-      </header>
+    <>
+      <div className={styles.page}>
+        {/* The frame's divider between sidebar and work: a white 1px line at
+            x=306 from the header rule down to the footer. */}
+        <div className={styles.divider} aria-hidden />
 
-      <div className={styles.grid}>
-        <div className={styles.col}>
-          {left.map((p) => (
-            <Card key={p.title} project={p} order={projects.indexOf(p)} />
-          ))}
-        </div>
-        <div className={styles.col}>
-          {right.map((p) => (
-            <Card key={p.title} project={p} order={projects.indexOf(p)} />
-          ))}
+        {/* Spans the page's full height so its sticky child stays put while
+            the work scrolls, then leaves with it as the footer arrives. */}
+        <aside className={styles.sideTrack}>
+          <div className={styles.side}>
+            <p>
+              Jaimie Chun is an engineer who builds with the curiosity and rigor
+              of a journalist.
+            </p>
+            <p>Currently studying CS &amp; Journalism at Northwestern.</p>
+          </div>
+        </aside>
+
+        <div className={styles.main}>
+          <section aria-labelledby="selected-work">
+            <h1 className={styles.label} id="selected-work">
+              /01 SELECTED WORK
+            </h1>
+            <div className={styles.grid}>
+              {projects.map((p) => (
+                <Card key={p.title} p={p} />
+              ))}
+            </div>
+          </section>
+
+          <AndSection />
         </div>
       </div>
-    </div>
+      <Footer />
+    </>
   );
 }
