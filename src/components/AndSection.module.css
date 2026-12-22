@@ -76,22 +76,24 @@
   color: var(--accent);
 }
 
-/* Captions mark with a 5px orange dot rather than a +. */
+/* Items mark with a 4px orange dot rather than a +. Like emmiwu.com's
+   playground index it simply switches on, centred in the brackets: no
+   growing, fading or movement. */
 .dot {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: calc(5 * var(--u));
-  height: calc(5 * var(--u));
+  width: calc(4 * var(--u));
+  height: calc(4 * var(--u));
   border-radius: 50%;
   background: var(--accent);
-  transform: translate(-50%, -50%) scale(0);
-  transition: transform 0.15s ease;
+  transform: translate(-50%, -50%);
+  opacity: 0;
 }
 
 .item:hover .dot,
 .row:hover .dot {
-  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
 }
 
 /* ---- groups -------------------------------------------------------------- */
@@ -277,7 +279,7 @@
   }
 
   .dot {
-    width: 5px;
-    height: 5px;
+    width: 4px;
+    height: 4px;
   }
 }

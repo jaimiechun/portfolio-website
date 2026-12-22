@@ -91,7 +91,7 @@ const projects: Project[] = [
     meta: "JOURNALISM",
     fill: "linear-gradient(to bottom, rgba(223, 164, 28, 0.16), rgba(189, 150, 8, 0.57) 41.35%, #996e00)",
     pieces: [
-      { src: "/images/v3/editorial.png", alt: "A “Dear readers” editor’s letter", x: 86, y: 68, w: 177, h: 232, radius: [7, 7, 7, 7] },
+      { src: "/images/v3/editorial.png", alt: "A “Dear readers” editor’s letter", x: 69, y: 23, w: 211, h: 277, radius: [7, 7, 7, 7] },
     ],
   },
 ];
