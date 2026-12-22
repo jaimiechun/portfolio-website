@@ -5,6 +5,12 @@ import { useEffect, useRef, useState } from "react";
 import styles from "./Footer.module.css";
 
 const GREETING = "> HELLO WORLD.";
+/* One colour per character, from the frame; spaces stay white. */
+const GREETING_COLORS = [
+  "#aebd43", "#fff",
+  "#fb598b", "#da3800", "#a0d4f7", "#afbe47", "#fb598b", "#fff",
+  "#ff3e00", "#97dbe4", "#aebd43", "#fb598b", "#da3800", "#a0d4f7",
+];
 const STEP_MS = 110;
 
 /* Chicago wall-clock time, whatever the visitor's own time zone. */
@@ -115,7 +121,13 @@ export default function Footer() {
     <footer ref={ref} className={styles.footer}>
       <div className={styles.inner}>
         <p className={styles.hello} aria-label={GREETING}>
-          <span aria-hidden>{GREETING.slice(0, count)}</span>
+          <span aria-hidden>
+            {[...GREETING.slice(0, count)].map((ch, i) => (
+              <span key={i} style={{ color: GREETING_COLORS[i] }}>
+                {ch}
+              </span>
+            ))}
+          </span>
           {/* Solid while typing, blinking once the line is done. */}
           <span className={`${styles.caret} ${typing ? styles.solid : ""}`} aria-hidden />
         </p>

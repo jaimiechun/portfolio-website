@@ -133,10 +133,27 @@
   display: inline-flex;
   align-items: center;
   gap: calc(2 * var(--u));
+  transition: color 0.15s ease;
+}
+
+/* Hovering a card darkens its VIEW (still short of solid black) and lights
+   the + orange. The category and COMING SOON stay at 51%. */
+.card:hover .view {
+  color: rgba(0, 0, 0, 0.85);
+}
+
+.plus {
+  transition: color 0.15s ease;
+}
+
+.card:hover .plus {
+  color: var(--accent);
 }
 
 /* 19 square, riding 2px above the text line as in the frame. */
 .arrow {
+  display: block;
+  flex: none;
   width: calc(19 * var(--u));
   height: calc(19 * var(--u));
   margin: calc(-3 * var(--u)) 0;

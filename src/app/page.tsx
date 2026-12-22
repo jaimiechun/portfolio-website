@@ -29,8 +29,8 @@ type Project = {
   pieces?: Piece[];
   href?: string;
   external?: boolean;
-  /** Turns the cursor into a labelled pill over a card with no page yet. */
-  cursorTag?: string;
+  /** Shows COMING SOON in place of the VIEW link. */
+  comingSoon?: boolean;
 };
 
 const W = 349;
@@ -50,12 +50,12 @@ const projects: Project[] = [
   {
     title: "Intuit Credit Karma",
     meta: "PRODUCT MANAGEMENT",
-    fill: "#d9d9d9",
+    fill: "linear-gradient(to bottom, #7dcd81, #99a169 30.288%, #568d59 50.481%, #4e8051 75%, #3f6741)",
     pieces: [
       { src: "/images/v3/intuit-a.png", alt: "Credit Karma for Gen Z: “Your week, by the numbers” screen", x: 29, y: 0, w: 146, h: 278 },
       { src: "/images/v3/intuit-b.png", alt: "Credit Karma for Gen Z: “Billionaire speedrun” screen", x: 169, y: 30, w: 174, h: 264 },
     ],
-    cursorTag: "CURRENTLY LEADING",
+    comingSoon: true,
   },
   {
     title: "WISE Scale Data Collection Map",
@@ -96,6 +96,18 @@ const projects: Project[] = [
   },
 ];
 
+/* arrow-up-right.svg from the frame, drawn inline so its strokes follow the
+   text colour and darken with VIEW on hover. */
+function ArrowUpRight() {
+  return (
+    <svg className={styles.arrow} width="19" height="19" viewBox="0 0 19 19" fill="none" aria-hidden>
+      <rect width="19" height="19" fill="white" fillOpacity="0.51" />
+      <path d="M5.54167 13.4583L13.4583 5.54167" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M5.54167 5.54167H13.4583V13.4583" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 function Card({ p }: { p: Project }) {
   const body = (
     <>
@@ -133,26 +145,25 @@ function Card({ p }: { p: Project }) {
       <h2 className={styles.title}>{p.title}</h2>
       <div className={styles.metaRow}>
         <span>{p.meta}</span>
-        {p.external ? (
+        {p.comingSoon ? (
+          <span>COMING SOON</span>
+        ) : p.external ? (
           <span className={styles.view}>
             VIEW
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/v3/arrow-up-right.svg" alt="" aria-hidden className={styles.arrow} />
+            <ArrowUpRight />
           </span>
         ) : (
-          <span className={styles.view}>VIEW [+]</span>
+          <span className={styles.view}>
+            VIEW [<span className={styles.plus}>+</span>]
+          </span>
         )}
       </div>
     </>
   );
 
-  const cursor = p.cursorTag
-    ? { "data-cursor": "tag", "data-cursor-label": p.cursorTag }
-    : {};
-
   if (!p.href) {
     return (
-      <div className={styles.card} {...cursor}>
+      <div className={styles.card}>
         {body}
       </div>
     );
