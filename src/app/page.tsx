@@ -45,6 +45,7 @@ const projects: Project[] = [
     pieces: [
       { src: "/images/v3/news.png", alt: "News story performance dashboard: visit rate by number of images", x: 22, y: 56, w: 307, h: 179, radius: [5, 5, 5, 5] },
     ],
+    href: "https://jaimiechun.shinyapps.io/news-performance-dashboard/",
     external: true,
   },
   {

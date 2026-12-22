@@ -83,8 +83,8 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: calc(4 * var(--u));
-  height: calc(4 * var(--u));
+  width: calc(3.5 * var(--u));
+  height: calc(3.5 * var(--u));
   border-radius: 50%;
   background: var(--accent);
   transform: translate(-50%, -50%);
@@ -279,7 +279,7 @@
   }
 
   .dot {
-    width: 4px;
-    height: 4px;
+    width: 3.5px;
+    height: 3.5px;
   }
 }
