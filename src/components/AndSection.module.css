@@ -119,8 +119,8 @@
 .row {
   position: relative;
   font-family: var(--font-plex-mono);
-  font-size: calc(12 * var(--u));
-  line-height: calc(19.8 * var(--u));
+  font-size: calc(13 * var(--u));
+  line-height: calc(21.45 * var(--u));
   font-weight: 400;
 }
 
@@ -144,6 +144,20 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
+  color: rgba(0, 0, 0, 0.6);
+  text-decoration: none;
+}
+
+/* Hovering a row says it opens: the title goes solid black and the number
+   turns orange on a pale orange highlight, switching on at once like the
+   bracket dot. Brackets and dots stay at rest. */
+.row:hover .title {
+  color: #000;
+}
+
+.row:hover .num {
+  color: var(--accent);
+  background: rgba(255, 62, 0, 0.15);
 }
 
 /* The pieces start at y=1255, from x=332, 2 left of the work grid. */
@@ -230,7 +244,7 @@
   }
 
   .row {
-    font-size: 12px;
+    font-size: 13px;
     line-height: 1.45;
   }
 

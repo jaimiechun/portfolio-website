@@ -11,20 +11,46 @@ const filters: { id: Filter; label: string }[] = [
   { id: "design", label: "DESIGN PLAYGROUND" },
 ];
 
-const journalism = [
-  "SUNNY OR SHADY?: Students, staff reflect on AI’s impact within education",
-  "Despite being hard of hearing, student teacher assures students he is listening",
-  "UPHILL JOURNEY: Sophomore with muscular myopathy advocates for herself",
-  "Netflix’s live-action adaptation of popular anime and manga series, ‘One Piece’: a treasure to watch",
-  "GETTING THE STAR TREATMENT: Colorful celestial-themed pimple patches trending with SH students",
-  "REVIEW: Super Nintendo World wins all stars, despite few banana peels",
-  "RESPONSE TO UVALDE SHOOTING: Fullerton Joint Union High School District creates new school safety position, SH seeks to hire a fourth campus supervisor",
-  "Surge in Omicron COVID-19 variant cases prompt district officials to impose new health and safety protocols, canceling this month’s Open House, sports team dinners and banquets",
+type Entry = { title: string; href: string };
+
+const journalism: Entry[] = [
+  {
+    title: "SUNNY OR SHADY?: Students, staff reflect on AI’s impact within education",
+    href: "https://shhsaccolade.com/12106/special-sections/sunny-or-shady-students-staff-reflect-on-ais-impact-within-education/",
+  },
+  {
+    title: "Despite being hard of hearing, student teacher assures students he is listening",
+    href: "https://shhsaccolade.com/16125/feature/despite-being-hard-of-hearing-student-teacher-assures-students-he-is-listening/",
+  },
+  {
+    title: "UPHILL JOURNEY: Sophomore with muscular myopathy advocates for herself",
+    href: "https://shhsaccolade.com/14155/feature/uphill-journey-sophomore-with-muscular-myopathy-advocates-for-herself/",
+  },
+  {
+    title: "Netflix’s live-action adaptation of popular anime and manga series, ‘One Piece’: a treasure to watch",
+    href: "https://shhsaccolade.com/13888/ae/netflixs-live-action-adaptation-of-popular-anime-and-manga-series-one-piece-a-treasure-to-watch/",
+  },
+  {
+    title: "GETTING THE STAR TREATMENT: Colorful celestial-themed pimple patches trending with SH students",
+    href: "https://shhsaccolade.com/13282/feature/getting-the-star-treatment-colorful-starface-pimple-patches-trending-with-sh-students/",
+  },
+  {
+    title: "REVIEW: Super Nintendo World wins all stars, despite few banana peels",
+    href: "https://shhsaccolade.com/12929/ae/super-nintendo-world-wins-all-stars-despite-few-banana-peels/",
+  },
+  {
+    title: "RESPONSE TO UVALDE SHOOTING: Fullerton Joint Union High School District creates new school safety position, SH seeks to hire a fourth campus supervisor",
+    href: "https://shhsaccolade.com/11384/special-sections/to-serve-and-protect-sunny-hills-responds-to-questions-about-school-safety/",
+  },
+  {
+    title: "Surge in Omicron COVID-19 variant cases prompt district officials to impose new health and safety protocols, canceling this month’s Open House, sports team dinners and banquets",
+    href: "https://shhsaccolade.com/9675/news/surge-in-omicron-covid-19-variant-cases-prompt-district-officials-to-impose-new-health-and-safety-protocols-canceling-this-months-open-house-sports-team-dinners-and-banquets/",
+  },
 ];
 
-const research = [
-  "How Charles de Gaulle Architected French Foreign Policy",
-  "Southeast Asia Politics - Levels of Engagement with Taiwan",
+const research: Entry[] = [
+  { title: "How Charles de Gaulle Architected French Foreign Policy", href: "/docs/de-gaulle-french-foreign-policy.pdf" },
+  { title: "Southeast Asia Politics - Levels of Engagement with Taiwan", href: "/docs/taiwan-foreign-policy.pdf" },
 ];
 
 type Piece = {
@@ -89,24 +115,26 @@ function Bracket({ marker }: { marker: "plus" | "dot" }) {
 /* Zero-width spaces let the trail wrap between any two dots. */
 const DOTS = ".\u200b".repeat(260);
 
-/** A numbered line running out to the right edge on a trail of dots. */
-function List({ titles }: { titles: string[] }) {
+/** A numbered line running out to the right edge on a trail of dots. The
+    whole row opens its article or paper in a new tab. */
+function List({ entries }: { entries: Entry[] }) {
   return (
     <ol className={styles.list}>
-      {titles.map((t, i) => (
+      {entries.map(({ title: t, href }, i) => (
         <li key={t} className={styles.row}>
           {/* An invisible copy sets the row's height: the title plus " .",
               so the dots that follow the title always show at least one. */}
           <span className={styles.sizer} aria-hidden>
             [ ] {num(i)}. {t} .
           </span>
-          <span className={styles.line}>
-            <Bracket marker="dot" /> {num(i)}. {t}
+          <a className={styles.line} href={href} target="_blank" rel="noopener noreferrer">
+            <Bracket marker="dot" /> <span className={styles.num}>{num(i)}.</span>{" "}
+            <span className={styles.title}>{t}</span>
             <span className={styles.leader} aria-hidden>
               {" "}
               {DOTS}
             </span>
-          </span>
+          </a>
         </li>
       ))}
     </ol>
@@ -159,8 +187,8 @@ export default function AndSection() {
         >
           <h3 className={styles.groupHead}>{g.heading}</h3>
           <div style={{ marginTop: u(g.inner) }}>
-            {g.id === "journalism" && <List titles={journalism} />}
-            {g.id === "research" && <List titles={research} />}
+            {g.id === "journalism" && <List entries={journalism} />}
+            {g.id === "research" && <List entries={research} />}
             {g.id === "design" && (
               <div className={styles.items}>
                 {playground.map((item) => (
